@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f14">
+<title>Hub Link DOC</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:rgba(255,255,255,.05); --panel-2:rgba(255,255,255,.08);
+    --line:rgba(255,255,255,.11); --text:#eef1f5; --muted:#9aa6b6;
+    --orange:#ff5a00; --orange-2:#ff8a3d;
+    --meet:#12b76a; --zoom:#2d8cff; --drive:#f4b400; --sheet:#1e9e4a; --other:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  /* ---------- background tambang ---------- */
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(255,90,0,.20), transparent 60%),
+      radial-gradient(800px 600px at 100% 100%, rgba(45,90,200,.18), transparent 60%),
+      linear-gradient(180deg,#0d1218,#090c10)}
+  .bg svg{position:absolute;inset:0;width:100%;height:100%}
+  .bg::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.55) 100%)}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 16px 72px}
+
+  /* ---------- hero ---------- */
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--orange-2);font-weight:700}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--orange)}
+  h1{margin:10px 0 6px;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:-.02em;line-height:1.1}
+  .sub{margin:0;color:var(--muted);max-width:560px}
+  .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+  @media(max-width:640px){.brands{grid-template-columns:repeat(2,1fr)}}
+  .brand{background:#fff;border-radius:16px;padding:12px 10px 10px;display:flex;flex-direction:column;
+    align-items:center;justify-content:space-between;gap:6px;min-height:112px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);border-bottom:4px solid var(--c,#999)}
+  .brand .lgbox{height:68px;width:100%;display:grid;place-items:center}
+  .brand img{max-height:68px;max-width:100%;object-fit:contain}
+  .brand small{color:#4b5563;font-size:.68rem;text-align:center;line-height:1.2;font-weight:600}
+  .badge{display:grid;place-items:center;min-width:54px;height:54px;padding:0 10px;border-radius:12px;
+    background:var(--c,#555);color:#fff;font-weight:800;letter-spacing:.04em}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;margin:18px -16px 6px;padding:12px 16px;
+    background:linear-gradient(180deg,rgba(11,15,20,.96),rgba(11,15,20,.82));
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;flex-wrap:wrap}
+  .toolbar input{flex:1 1 220px;padding:12px 14px;font-size:1rem;color:var(--text);
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;outline:none}
+  .toolbar input::placeholder{color:var(--muted)}
+  .toolbar input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,90,0,.22)}
+  .btn{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);
+    color:var(--text);cursor:pointer;font-size:.9rem;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+  .btn:hover{border-color:var(--orange);color:#fff}
+  .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+  .btn.primary:hover{background:#e84f00}
+
+  /* ---------- accordion ---------- */
+  .acc{border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-top:16px;
+    backdrop-filter:blur(6px);overflow:hidden}
+  .acc-head{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;
+    cursor:pointer;padding:16px 18px}
+  .acc-head:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+  .sec-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--orange),#ff8a3d);flex:none}
+  .acc-title{flex:1;min-width:0}
+  .acc-title b{display:block;font-size:1.08rem}
+  .acc-title span{color:var(--muted);font-size:.8rem}
+  .chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--panel-2);transition:transform .25s}
+  .chev::before{content:"";width:8px;height:8px;border-right:2px solid var(--text);
+    border-bottom:2px solid var(--text);transform:translateY(-2px) rotate(45deg)}
+  .acc.open>.acc-head .chev{transform:rotate(180deg)}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+  .acc.open>.acc-body{grid-template-rows:1fr}
+  .acc-inner{overflow:hidden;min-height:0}
+  .acc.open>.acc-body>.acc-inner{padding:0 14px 14px}
+
+  .group{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:14px;margin-top:10px;
+    border-left:4px solid var(--c,var(--orange))}
+  .group .acc-head{padding:11px 14px}
+  .group .acc-title b{font-size:.98rem}
+  .group .chev{width:26px;height:26px}
+  .lgs{display:flex;gap:6px;flex:none}
+  .lgs .pill{background:#fff;border-radius:9px;height:34px;min-width:44px;padding:3px 7px;
+    display:grid;place-items:center}
+  .lgs .pill img{max-height:26px;max-width:64px;object-fit:contain}
+  .lgs .badge{min-width:44px;height:34px;border-radius:9px;font-size:.72rem;padding:0 8px}
+  .list{display:grid;gap:8px;padding-top:2px}
+  .group.open>.acc-body>.acc-inner{padding:0 12px 12px}
+
+  .link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;
+    transition:transform .12s,border-color .12s,background .12s}
+  a.link:hover{border-color:var(--orange);background:var(--panel-2);transform:translateY(-1px)}
+  .dot{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;
+    color:#fff;font-size:.8rem;font-weight:800}
+  .t-meet{background:var(--meet)} .t-zoom{background:var(--zoom)} .t-drive{background:var(--drive);color:#3a2d00}
+  .t-sheet{background:var(--sheet)} .t-other{background:var(--other)} .t-none{background:#4b5563}
+  .info{min-width:0;flex:1}
+  .name{font-weight:600}
+  .url{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .go{color:var(--muted);flex:none}
+  a.link:hover .go{color:var(--orange-2)}
+  .link.empty{opacity:.5;border-style:dashed}
+  .link.empty .url{font-style:italic}
+
+  .zoom-box{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:4px 12px;margin-top:8px}
+  .kv{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .kv:first-child{border-top:0}
+  .kv span{color:var(--muted);font-size:.88rem;width:92px}
+  .kv b{flex:1;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  button.copy{border:1px solid var(--line);background:rgba(255,90,0,.15);color:var(--orange-2);
+    padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700}
+  button.copy:active{transform:scale(.97)}
+
+  #none{display:none;text-align:center;color:var(--muted);margin-top:40px}
+  footer{margin-top:44px;color:var(--muted);font-size:.78rem;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><svg id="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"></svg></div>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">MIP · MKP · RML · MHA</span>
+    <h1>Hub Link DOC</h1>
+    <p class="sub">Semua link meeting, materi, dan data dalam satu halaman. Klik judul untuk membuka atau menutup bagian.</p>
+    <div class="brands" id="brands"></div>
+  </header>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Cari link… (contoh: Disposal, RML, Overcut)" autocomplete="off">
+    <button class="btn primary" id="expandAll" type="button">⤢ Expand semua</button>
+    <button class="btn" id="collapseAll" type="button">⤡ Minimize semua</button>
+  </div>
+
+  <main id="app"></main>
+  <p id="none">Tidak ada link yang cocok.</p>
+
+  <footer>Edit bagian <code>DATA</code> di index.html untuk menambah atau mengubah link.</footer>
+</div>
+
+<script>
+/* ============ LOGO PERUSAHAAN ============
+   Logo ada di folder "logos": mip.png, mkp.png, rml.png, mha.png
+   (format png / jpg / jpeg / webp / svg, otomatis terdeteksi). */
+const COMPANY = {
+  mip:{abbr:"MIP", name:"PT Mandiri Intiperkasa",        color:"#e31e24"},
+  mkp:{abbr:"MKP", name:"PT Mandala Karya Prima",        color:"#f5a623"},
+  rml:{abbr:"RML", name:"PT Riung Mitra Lestari",        color:"#2f5fc4"},
+  mha:{abbr:"MHA", name:"PT Mandiri Herindo Adiperkasa", color:"#ff5a00"}
+};
+const EXTS = ["png","jpg","jpeg","webp","svg"];
+
+/* ============ EDIT DATA DI SINI ============ */
+const DATA = [
+  { title:"Link Meeting DOC", icon:"📹", groups:[
+    { title:"Google Meet — MKP", logos:["mkp"], items:[
+      ["DOC Produksi","https://meet.google.com/thp-vnwh-zbb"],
+      ["DOC Engineering","https://meet.google.com/ech-gmnw-dje"] ]},
+    { title:"Google Meet — RML", logos:["rml"], items:[
+      ["DOC Produksi","https://meet.google.com/coz-mjmd-mzb"],
+      ["DOC Engineering","https://meet.google.com/fmg-jjcd-qoh"],
+      ["DOC Open Channel","https://meet.google.com/pne-oxij-nfv"] ]},
+    { title:"Google Meet — Gabungan", sub:"MKP, RML, MHA", logos:["mkp","rml","mha"], items:[
+      ["DOC Pit Service","https://meet.google.com/ire-ymtn-bkg"],
+      ["DOC MHA","https://meet.google.com/hbs-djeg-boc"] ]},
+    { title:"Zoom Meeting", items:[
+      ["Link Zoom DOC","https://us06web.zoom.us/j/84530605800?pwd=yeJNLfxbYQubx1ZbHEtObcrgI8qA8n.1"] ],
+      zoom:{ id:"845 3060 5800", pass:"55555" } }
+  ]},
+  { title:"Link Materi DOC", icon:"📂", groups:[
+    { title:"MKP", sub:"PT Mandala Karya Prima", logos:["mkp"], items:[
+      ["Front & Staging Pit","https://drive.google.com/drive/folders/1Ehdn3esTH7TEwNUY2EggMkqGPrgRxy2E"],
+      ["Disposal","https://drive.google.com/drive/folders/1wNivpXt-2tFhFMNE_HSr5nkkb7LhlPUy"],
+      ["Pit Service",""],
+      ["Google Sheet DOC","https://docs.google.com/spreadsheets/d/1_trW18fgBAxREdUC_wIU9PkhRiDOlGOB24h8fUqWnuY/edit?gid=1133907742#gid=1133907742"],
+      ["Google Sheet Dewatering","https://docs.google.com/spreadsheets/d/1bwvNJ6yRu3cABMgHV9KBDQfNndPeP2t-1W3TDgsSi7E/edit?gid=1839051424#gid=1839051424"],
+      ["Pengajuan Overcut","https://drive.google.com/drive/folders/18LX6srIEm2_C4J0_gVMwyyQl811JTOQi"],
+      ["Form Overstrip","https://docs.google.com/spreadsheets/d/10dSk9hNs8zZJv4dX0PE7XmPdHDuoH03A0RdGe2CA_k4/edit?gid=1385285817#gid=1385285817"] ]},
+    { title:"RML", sub:"PT Riung Mitra Lestari", logos:["rml"], items:[
+      ["Front & Staging Pit","https://drive.google.com/drive/folders/1KwXNLrtdJhdKw68C52QW7ZSEUVGtm4lw"],
+      ["Disposal","https://drive.google.com/drive/folders/1th99rd6cSr-uif57dxsy-CKg1JNrqgkz"],
+      ["Pit Service","https://drive.google.com/drive/folders/1eoklTxVu9prmICsa0ezhwcWvOxjuc2-U"],
+      ["Google Sheet DOC","https://docs.google.com/spreadsheets/d/1sxFR5CqjlLZEmhhHUZ2afE0mx-loqyPzgGOYPF2FUuk/edit?gid=1296908563#gid=1296908563"],
+      ["Google Sheet Dewatering","https://docs.google.com/spreadsheets/d/1klcXrper-PeYU0QRr5pl_YhgzFyJvRDj67tIc6IuJnM/edit?gid=348810818#gid=348810818"],
+      ["Pengajuan Overcut","https://drive.google.com/drive/folders/1Z326FWH3McTAQ_P05ZZwpkWJkWSUiKPd"],
+      ["Form Overstrip","https://docs.google.com/spreadsheets/d/10dSk9hNs8zZJv4dX0PE7XmPdHDuoH03A0RdGe2CA_k4/edit?gid=1385285817#gid=1385285817"] ]}
+  ]},
+  { title:"Link Data Lainnya", icon:"🗄️", groups:[
+    { title:"Data & Dokumen", logos:["mip"], items:[
+      ["Data Rekonsil Reklamasi","https://drive.google.com/drive/folders/1imIaxg-AZRSPZwtKSP7rjIUsKQU9gZuO"],
+      ["Dokumen SOP & STD Engineering","https://dokumen-eng-mip.vercel.app/#/dokumen"] ]}
+  ]}
+];
+/* ============================================ */
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short = u => u.replace(/^https?:\/\//,"");
+
+function kind(url){
+  if(!url) return ["–","t-none"];
+  if(url.includes("meet.google.com")) return ["M","t-meet"];
+  if(url.includes("zoom.us")) return ["Z","t-zoom"];
+  if(url.includes("docs.google.com/spreadsheets")) return ["S","t-sheet"];
+  if(url.includes("drive.google.com")) return ["D","t-drive"];
+  return ["↗","t-other"];
+}
+
+/* logo dengan fallback otomatis */
+function logoImg(key){
+  return `<img src="logos/${key}.${EXTS[0]}" data-k="${key}" data-i="0" alt="${COMPANY[key].abbr}" onerror="logoFail(this)">`;
+}
+function logoFail(img){
+  const i = +img.dataset.i + 1, k = img.dataset.k;
+  if(i < EXTS.length){ img.dataset.i = i; img.src = `logos/${k}.${EXTS[i]}`; return; }
+  const b = document.createElement("span");
+  b.className = "badge"; b.textContent = COMPANY[k].abbr; b.style.setProperty("--c", COMPANY[k].color);
+  img.replaceWith(b);
+}
+
+function renderBrands(){
+  $("#brands").innerHTML = Object.entries(COMPANY).map(([k,c]) => `
+    <div class="brand" style="--c:${c.color}">
+      <div class="lgbox">${logoImg(k)}</div>
+      <small>${esc(c.name)}</small>
+    </div>`).join("");
+}
+
+function count(items){ return items.filter(i=>i[1]).length; }
+
+function render(){
+  app.innerHTML = DATA.map((sec,si) => {
+    const total = sec.groups.reduce((n,g)=>n+count(g.items),0);
+    return `
+    <section class="acc open" data-sec>
+      <button class="acc-head" type="button" aria-expanded="true">
+        <span class="sec-ico">${sec.icon}</span>
+        <span class="acc-title"><b>${esc(sec.title)}</b><span>${total} link tersedia</span></span>
+        <span class="chev"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+        ${sec.groups.map(g => {
+          const c = g.logos && g.logos.length === 1 ? COMPANY[g.logos[0]].color : "";
+          return `
+          <div class="acc group open" data-group style="${c?`--c:${c}`:""}">
+            <button class="acc-head" type="button" aria-expanded="true">
+              ${g.logos ? `<span class="lgs">${g.logos.map(k=>`<span class="pill">${logoImg(k)}</span>`).join("")}</span>` : ""}
+              <span class="acc-title"><b>${esc(g.title)}</b>${g.sub?`<span>${esc(g.sub)}</span>`:""}</span>
+              <span class="chev"></span>
+            </button>
+            <div class="acc-body"><div class="acc-inner">
+              <div class="list">
+                ${g.items.map(([name,url]) => {
+                  const [ico,cls] = kind(url);
+                  const s = esc((sec.title+" "+g.title+" "+(g.sub||"")+" "+name).toLowerCase());
+                  const body = `<span class="dot ${cls}">${ico}</span>
+                    <span class="info"><div class="name">${esc(name)}</div>
+                    <div class="url">${url?esc(short(url)):"Belum tersedia"}</div></span>
+                    ${url?'<span class="go">↗</span>':""}`;
+                  return url
+                    ? `<a class="link" data-s="${s}" href="${esc(url)}" target="_blank" rel="noopener">${body}</a>`
+                    : `<div class="link empty" data-s="${s}">${body}</div>`;
+                }).join("")}
+              </div>
+              ${g.zoom ? `
+              <div class="zoom-box" data-s="zoom meeting id passcode">
+                <div class="kv"><span>Meeting ID</span><b>${esc(g.zoom.id)}</b>
+                  <button class="copy" type="button" data-copy="${esc(g.zoom.id.replace(/\s/g,""))}">Salin</button></div>
+                <div class="kv"><span>Passcode</span><b>${esc(g.zoom.pass)}</b>
+                  <button class="copy" type="button" data-copy="${esc(g.zoom.pass)}">Salin</button></div>
+              </div>` : ""}
+            </div></div>
+          </div>`;
+        }).join("")}
+      </div></div>
+    </section>`;
+  }).join("");
+}
+
+/* expand / minimize */
+function setOpen(el, open){
+  el.classList.toggle("open", open);
+  el.querySelector(":scope > .acc-head").setAttribute("aria-expanded", open);
+}
+app.addEventListener("click", e => {
+  const copy = e.target.closest("button.copy");
+  if(copy){
+    const done = () => { const o = copy.textContent; copy.textContent = "Tersalin ✓"; setTimeout(()=>copy.textContent=o,1200); };
+    (navigator.clipboard ? navigator.clipboard.writeText(copy.dataset.copy) : Promise.reject()).then(done).catch(()=>{});
+    return;
+  }
+  const head = e.target.closest(".acc-head");
+  if(head){ const acc = head.parentElement; setOpen(acc, !acc.classList.contains("open")); }
+});
+$("#expandAll").addEventListener("click", () => app.querySelectorAll(".acc").forEach(a => setOpen(a,true)));
+$("#collapseAll").addEventListener("click", () => app.querySelectorAll(".acc").forEach(a => setOpen(a,false)));
+
+/* pencarian */
+$("#q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  app.querySelectorAll("[data-s]").forEach(el => {
+    const hit = !q || el.dataset.s.includes(q);
+    el.style.display = hit ? "" : "none";
+    if(hit) shown++;
+  });
+  app.querySelectorAll("[data-group]").forEach(g => {
+    const any = [...g.querySelectorAll("[data-s]")].some(x => x.style.display !== "none");
+    g.style.display = any ? "" : "none";
+    if(q && any) setOpen(g,true);
+  });
+  app.querySelectorAll("[data-sec]").forEach(s => {
+    const any = [...s.querySelectorAll("[data-group]")].some(x => x.style.display !== "none");
+    s.style.display = any ? "" : "none";
+    if(q && any) setOpen(s,true);
+  });
+  $("#none").style.display = shown ? "none" : "block";
+});
+
+/* background kontur tambang (bench pit) */
+function topo(){
+  const svg = $("#topo"), NS = "http://www.w3.org/2000/svg";
+  function rings(cx, cy, n, r0, step, seed, color, op){
+    for(let i=0;i<n;i++){
+      const r = r0 + i*step, pts = [];
+      for(let a=0;a<=360;a+=6){
+        const t = a*Math.PI/180;
+        const wob = 1 + .07*Math.sin(3*t+seed+i*.15) + .04*Math.sin(5*t+seed*2);
+        pts.push([cx + r*wob*1.45*Math.cos(t), cy + r*wob*Math.sin(t)]);
+      }
+      const p = document.createElementNS(NS,"path");
+      p.setAttribute("d","M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"Z");
+      p.setAttribute("fill","none"); p.setAttribute("stroke",color);
+      p.setAttribute("stroke-opacity",op*(1-i/(n*1.25))); p.setAttribute("stroke-width","1.2");
+      svg.appendChild(p);
+    }
+  }
+  rings(980,170,16,24,26,1.1,"#ff7a2e",.30);
+  rings(150,700,14,20,28,2.3,"#6f9bff",.22);
+}
+
+renderBrands(); render(); topo();
+</script>
+</body>
+</html>

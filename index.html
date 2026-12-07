@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="icon" type="image/webp" href="/favicon.webp">
+<link rel="apple-touch-icon" href="/favicon-192.png">
 <title>Hub Link DOC</title>
 <style>
   :root{
@@ -98,6 +101,7 @@
     background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;
     transition:transform .12s,border-color .12s,background .12s}
   a.link:hover{border-color:var(--orange);background:var(--panel-2);transform:translateY(-1px)}
+  .category-logo{width:42px;height:42px;object-fit:contain;flex:none;border-radius:9px;background:#fff;padding:2px}
   .dot{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;
     color:#fff;font-size:.8rem;font-weight:800}
   .t-meet{background:var(--meet)} .t-zoom{background:var(--zoom)} .t-drive{background:var(--drive);color:#3a2d00}
@@ -144,7 +148,7 @@
   <main id="app"></main>
   <p id="none">Tidak ada link yang cocok.</p>
 
-  <footer>Edit bagian <code>DATA</code> di index.html untuk menambah atau mengubah link.</footer>
+  <footer>Logo kategori tersimpan di folder <code>logos/categories</code>; tautan dapat diubah pada bagian <code>DATA</code> di index.html.</footer>
 </div>
 
 <script>
@@ -180,7 +184,7 @@ const DATA = [
     { title:"MKP", sub:"PT Mandala Karya Prima", logos:["mkp"], items:[
       ["Front & Staging Pit","https://drive.google.com/drive/folders/1Ehdn3esTH7TEwNUY2EggMkqGPrgRxy2E"],
       ["Disposal","https://drive.google.com/drive/folders/1wNivpXt-2tFhFMNE_HSr5nkkb7LhlPUy"],
-      ["Pit Service",""],
+      ["Pit Service","https://drive.google.com/drive/folders/1nGGH8F6Dde4i3T3SY_XkMKLneBLqMpIE"],
       ["Google Sheet DOC","https://docs.google.com/spreadsheets/d/1_trW18fgBAxREdUC_wIU9PkhRiDOlGOB24h8fUqWnuY/edit?gid=1133907742#gid=1133907742"],
       ["Google Sheet Dewatering","https://docs.google.com/spreadsheets/d/1bwvNJ6yRu3cABMgHV9KBDQfNndPeP2t-1W3TDgsSi7E/edit?gid=1839051424#gid=1839051424"],
       ["Pengajuan Overcut","https://drive.google.com/drive/folders/18LX6srIEm2_C4J0_gVMwyyQl811JTOQi"],
@@ -206,6 +210,25 @@ const $ = s => document.querySelector(s);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const short = u => u.replace(/^https?:\/\//,"");
+
+const CATEGORY_LOGOS = {
+  "front & staging pit":"front-staging-pit",
+  "disposal":"disposal",
+  "pit service":"pit-service",
+  "google sheet dewatering":"dewatering",
+  "dewatering":"dewatering",
+  "pengajuan overcut":"overstrip",
+  "form overstrip":"overstrip",
+  "overstrip":"overstrip",
+  "data rekonsil reklamasi":"reklamasi",
+  "reklamasi":"reklamasi",
+  "dokumen sop & std engineering":"sop-std",
+  "dokumen sop & std":"sop-std"
+};
+function categoryLogo(name){
+  const key = CATEGORY_LOGOS[String(name).trim().toLowerCase()];
+  return key ? `<img class="category-logo" src="logos/categories/${key}.webp" alt="" loading="lazy">` : "";
+}
 
 function kind(url){
   if(!url) return ["–","t-none"];
@@ -263,7 +286,8 @@ function render(){
                 ${g.items.map(([name,url]) => {
                   const [ico,cls] = kind(url);
                   const s = esc((sec.title+" "+g.title+" "+(g.sub||"")+" "+name).toLowerCase());
-                  const body = `<span class="dot ${cls}">${ico}</span>
+                  const categoryImg = categoryLogo(name);
+                  const body = `${categoryImg || `<span class="dot ${cls}">${ico}</span>`}
                     <span class="info"><div class="name">${esc(name)}</div>
                     <div class="url">${url?esc(short(url)):"Belum tersedia"}</div></span>
                     ${url?'<span class="go">↗</span>':""}`;

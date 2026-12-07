@@ -1,19 +1,17 @@
 # Hub Link DOC — Vercel
 
-Project statis untuk deploy ke Vercel.
+Project ini menggunakan `index(1).html` terbaru sebagai sumber halaman utama.
 
 ## Struktur
 - `index.html` — halaman utama
-- `favicon.png`, `favicon.webp`, `favicon-192.png` — favicon
-- `logos/` — logo perusahaan
-- `logos/categories/` — ikon kategori materi DOC
+- `favicon.png`, `favicon.webp`, `favicon-192.png` — favicon LinkMIP
+- `logos/mip.webp`, `mkp.webp`, `rml.webp`, `mha.webp` — logo perusahaan
+- `logos/categories/` — delapan ikon kategori dari dataset yang diberikan
 
-## Deploy
-1. Upload seluruh isi folder ini ke repository GitHub.
-2. Import repository tersebut di Vercel.
-3. Framework Preset: **Other**.
-4. Build Command: kosongkan.
-5. Output Directory: `.` (root project).
-6. Deploy.
+## Deploy Vercel
+- Framework Preset: Other
+- Build Command: kosong
+- Output Directory: `.`
+- Root Directory: `./`
 
-File `index.html` berada di root agar otomatis menjadi halaman utama.
+Upload seluruh isi folder project ke repository GitHub, lalu import repository ke Vercel.

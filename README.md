@@ -1,6 +1,6 @@
 # Hub Link DOC — Vercel
 
-Project ini menggunakan `index(1).html` terbaru sebagai sumber halaman utama.
+Project ini menggunakan `index.html` terbaru sebagai sumber halaman utama.
 
 ## Struktur
 - `index.html` — halaman utama

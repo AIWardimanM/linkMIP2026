@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1B2566">\n<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<meta name="theme-color" content="#1B2566">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="icon" type="image/webp" href="/favicon.webp">
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <title>Hub Link DOC</title>
@@ -146,14 +147,6 @@ main:focus{outline:0}
 
 /* kartu tautan */
 
-.category-logo{grid-column:1;grid-row:1 / span 3;width:64px;height:64px;object-fit:contain;
-  align-self:center;border:1px solid var(--line-2);border-radius:4px;background:#fff}
-.lcard{grid-template-columns:64px minmax(0,1fr) auto;column-gap:12px;align-items:center}
-.lcard svg{grid-column:3;grid-row:1}
-.lk-n{grid-column:2;grid-row:1}
-.lk-d,.lk-h{grid-column:2}
-.lcard.off .category-logo{opacity:.9}
-
 .lc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .lcard{--t:var(--web);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;height:100%;background:#fff;color:var(--ink);text-decoration:none;
   border:1.5px solid var(--line);border-left:5px solid var(--t);border-radius:4px;padding:14px 16px}
@@ -217,6 +210,125 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
   .fold{grid-template-rows:1fr!important}
   .lcard,.grp{break-inside:avoid}
 }
+
+/* Tata letak logo kategori: ikon di kiri, informasi rata di kanan */
+.lcard:has(.category-logo){
+  grid-template-columns:64px minmax(0,1fr) 20px;
+  grid-template-rows:auto auto auto;
+  align-items:center;
+  column-gap:13px;
+  row-gap:4px;
+  min-height:96px;
+  padding:12px 14px;
+}
+.lcard:has(.category-logo) .category-logo{
+  grid-column:1;
+  grid-row:1 / 4;
+  display:block;
+  width:60px;
+  height:60px;
+  max-width:100%;
+  object-fit:contain;
+  align-self:center;
+  justify-self:center;
+  padding:3px;
+  background:#fff;
+  border:1px solid var(--line-2);
+  border-radius:8px;
+}
+.lcard:has(.category-logo) .lk-n{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  min-width:0;
+  font-size:22px;
+  line-height:1.08;
+  overflow-wrap:anywhere;
+}
+.lcard:has(.category-logo) svg{
+  grid-column:3;
+  grid-row:1;
+  align-self:center;
+  justify-self:end;
+  margin:0;
+}
+.lcard:has(.category-logo) .lk-d{
+  grid-column:2 / 4;
+  grid-row:2;
+  min-width:0;
+  line-height:1.25;
+}
+.lcard:has(.category-logo) .lk-h{
+  grid-column:2 / 4;
+  grid-row:3;
+  min-width:0;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.lcard.off:has(.category-logo) .category-logo{opacity:.95}
+@media(max-width:420px){
+  .lcard:has(.category-logo){
+    grid-template-columns:54px minmax(0,1fr) 18px;
+    column-gap:10px;
+    min-height:84px;
+    padding:10px 11px;
+  }
+  .lcard:has(.category-logo) .category-logo{
+    width:50px;
+    height:50px;
+  }
+  .lcard:has(.category-logo) .lk-n{font-size:20px}
+}
+
+
+/* Logo platform meeting: Google Meet dan Zoom */
+.lcard:has(.platform-logo){
+  grid-template-columns:58px minmax(0,1fr) 20px;
+  grid-template-rows:auto auto auto;
+  align-items:center;
+  column-gap:13px;
+  row-gap:4px;
+  min-height:92px;
+  padding:12px 14px;
+}
+.lcard:has(.platform-logo) .platform-logo{
+  grid-column:1;
+  grid-row:1 / 4;
+  display:block;
+  width:52px;
+  height:44px;
+  object-fit:contain;
+  align-self:center;
+  justify-self:center;
+}
+.lcard:has(.platform-logo) .lk-n{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  min-width:0;
+}
+.lcard:has(.platform-logo) svg:not(.platform-logo){
+  grid-column:3;
+  grid-row:1;
+  align-self:center;
+  justify-self:end;
+  margin:0;
+}
+.lcard:has(.platform-logo) .lk-d,
+.lcard:has(.platform-logo) .lk-h{
+  grid-column:2 / 4;
+  min-width:0;
+}
+@media(max-width:420px){
+  .lcard:has(.platform-logo){
+    grid-template-columns:48px minmax(0,1fr) 18px;
+    column-gap:10px;
+    min-height:84px;
+    padding:10px 11px;
+  }
+  .lcard:has(.platform-logo) .platform-logo{width:44px;height:38px}
+}
+
 </style>
 </head>
 <body>
@@ -274,7 +386,7 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
 
 <footer>
   <div class="wrap">
-    <div class="ctl">&copy; 2026 | Tim Operasional - PT Mandiri Intiperkasa | Hak cipta dilindungi oleh pemerintah Jepang.</div>
+    <div class="ctl">&copy; 2026 Tim Operasional PT Mandiri Intiperkasa. Hak cipta dilindungi.</div>
   </div>
 </footer>
 
@@ -370,6 +482,14 @@ function categoryLogo(name){
   return key ? `<img class="category-logo" src="logos/categories/${key}.webp" alt="" loading="lazy">` : "";
 }
 
+function meetingLogo(url){
+  if(url.includes("meet.google.com"))
+    return '<img class="platform-logo" src="logos/meeting/google-meet.svg" alt="Google Meet" loading="lazy">';
+  if(url.includes("zoom.us"))
+    return '<img class="platform-logo" src="logos/meeting/zoom.svg" alt="Zoom" loading="lazy">';
+  return "";
+}
+
 function kind(url){
   if(url.includes("meet.google.com")) return ["k-meet","Google Meet"];
   if(url.includes("zoom.us")) return ["k-zoom","Zoom"];
@@ -431,8 +551,10 @@ function card(sec, g, name, url){
       <span class="lk-d">Belum tersedia</span></div>`;
   }
   const [cls,label] = kind(url);
+  const provider = meetingLogo(url);
+  const leadingVisual = icon || provider;
   return `<a class="lcard ${cls}" data-s="${s}" data-has="1" href="${esc(url)}" target="_blank" rel="noopener">
-    ${icon}<span class="lk-n">${esc(name)}</span>${ARROW}
+    ${leadingVisual}<span class="lk-n">${esc(name)}</span>${ARROW}
     <span class="lk-d">${label}</span>
     <span class="lk-h">${esc(shortUrl(url))}</span></a>`;
 }

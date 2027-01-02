@@ -1,0 +1,24 @@
+:root{--bg:#e9ece6;--bar:#fff;--ink:#1d2a24;--acc:#b8860b;color-scheme:light}
+:root[data-theme=dark]{--bg:#18201c;--bar:#222c27;--ink:#e6ece8;--acc:#e0b040;color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}
+body{display:flex}[hidden]{display:none!important}
+aside{width:300px;overflow:auto;background:var(--bar);border-right:3px solid var(--acc);padding:10px;box-sizing:border-box}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+nav,#info,.tools{background:var(--bar);padding:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav button[aria-pressed=true]{background:var(--acc);color:#000}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#gl,#oc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.gz{position:absolute;left:4px;bottom:4px;width:64px;height:64px;pointer-events:none}#gz2{left:calc(50% + 4px)}#leg{position:absolute;right:6px;bottom:6px;background:var(--bar);padding:4px 8px;max-height:60%;overflow:auto}meter{width:100%}
+.cap{position:absolute;top:4px;background:var(--bar);padding:2px 6px;pointer-events:none}
+#split{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--acc)}
+.add{display:block;border:2px dashed var(--acc);padding:12px;text-align:center;cursor:pointer}
+details{margin:6px 0;overflow-wrap:anywhere}details label{display:block;margin-left:16px}
+h2{font-size:13px;color:var(--acc);margin:12px 0 4px}
+input[type=number]{width:60px}
+@media(max-width:700px){body{flex-direction:column}aside{width:100%;height:40%}}
+/* warna MaGIS */
+:root:root{--bg:#eef1f5;--bar:#fff;--ink:#161b26;--acc:#3f6212}
+:root:root[data-theme=dark]{--bg:#090b10;--bar:#171b23;--ink:#e6e9ef;--acc:#c6f24e}
+button,select,input:not([type=checkbox]):not([type=range]){font:inherit;color:var(--ink);background:var(--bg);border:1px solid #343b49;border-radius:8px;padding:4px 8px}
+nav button[aria-pressed=true]{color:var(--bg)}
+#theme{display:none}

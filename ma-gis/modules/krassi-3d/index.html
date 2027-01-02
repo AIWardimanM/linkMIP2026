@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krassi 3D v2</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+</head><body>
+<aside>
+<label class="add">+ Tambah file / seret ke jendela<br><small>.mesh · .str · .dxf · .tif</small><input type="file" id="f" multiple accept=".mesh,.str,.dxf,.tif,.tiff" hidden></label>
+<label>DXF dimuat sebagai <select id="as"><option value="kontur">Kontur (untuk DTM)</option><option value="overlay">Overlay desain</option></select></label>
+<h2>Buat DTM: pilih file DXF</h2><div id="src">Belum ada DXF.</div>
+<label>Jarak titik <input type="number" id="sp" value="3" min="0"></label> <label>Sisi maks <input type="number" id="mx" value="200" min="1"></label><br>
+<label><input type="checkbox" id="z0" checked> Abaikan Z = 0</label> <button id="go">Buat DTM</button>
+<h2>Layer</h2>
+<input type="search" id="find" placeholder="Cari layer…">
+<div><button id="all">Semua on</button> <button id="none">Semua off</button> <button id="clear">Hapus semua</button></div>
+<div id="list"></div><h2>Memori</h2><div id="mem">Belum ada data.</div>
+<button id="save">Simpan GLB</button>
+</aside>
+<main>
+<nav><button id="t3" aria-pressed="true">Model 3D</button><button id="t2" aria-pressed="false">Ortofoto</button><button id="fit">Pas layar</button><button id="shot">Screenshot</button><button id="theme">Gelap/Terang</button></nav>
+<div class="tools" id="tools3"><button id="win">2 jendela</button><button data-v="iso">3D</button><button data-v="top">Atas</button><button data-v="front">Depan</button><button data-v="side">Samping</button>
+<label>Z × <input type="range" id="vs" min="1" max="10" step="0.5" value="1"><input type="number" id="vn" min="1" max="10" step="0.5" value="1"></label>
+<label><input type="checkbox" id="wire"> Wireframe</label><label><input type="checkbox" id="gr"> Grid</label>
+<label>Permukaan <select id="tg"><option value="">Semua</option></select></label>
+<label>Warna <select id="cm"><option value="0">Polos / ortofoto</option><option value="1">Elevasi</option><option value="2">Range</option></select></label>
+<label>Interval atau batas <input id="rg" value="10" size="12" title="Contoh: 10 (interval) atau 0,25,50 (batas)"></label>
+<label>Opasitas <input type="range" id="op" min="0.1" max="1" step="0.05" value="1"></label>
+<label><input type="checkbox" id="xray"> Garis selalu terlihat</label></div>
+<div class="tools" id="tools2" hidden><label>Resolusi maks <select id="res"><option>2048</option><option selected>4096</option><option>8192</option></select></label><label><input type="checkbox" id="on"> Tempel ke permukaan 3D</label><label>Geser X <input type="number" id="dx" value="0"></label><label>Y <input type="number" id="dy" value="0"></label></div>
+<div class="stage" id="v"><canvas id="gl"></canvas><canvas class="gz" id="gz" width="80" height="80"></canvas><canvas class="gz" id="gz2" width="80" height="80" hidden></canvas><div id="leg" hidden></div><div id="split" hidden></div><span class="cap" id="c1" style="left:4px" hidden>DXF (sumber)</span><span class="cap" id="c2" style="right:4px" hidden>Hasil DTM / mesh</span></div>
+<div class="stage" id="o" hidden><canvas id="oc"></canvas></div>
+<div id="info">Tambahkan file. Klik dua kali pada permukaan untuk X, Y, Z.</div>
+</main>
+<script src="../../js/shared/str.js"></script>
+<script type="module" src="js/main.js"></script></body></html>

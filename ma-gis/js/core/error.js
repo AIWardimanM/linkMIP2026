@@ -1,0 +1,1 @@
+addEventListener("error",e=>document.body.insertAdjacentText("afterbegin","Error: "+e.message+" "));addEventListener("unhandledrejection",e=>document.body.insertAdjacentText("afterbegin","Error: "+e.reason+" "))

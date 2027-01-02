@@ -1,0 +1,6 @@
+#mgHead{flex:none;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 12px;background:var(--bar);border-bottom:2px solid var(--acc)}
+#mgHead .logo{width:82px;height:64px;object-fit:contain;background:#fff;border-radius:9px;padding:2px;box-sizing:border-box}
+#mgHead h1{margin:0;font-size:20px}
+#mgHead .t{flex:1 1 300px;min-width:0}
+#mgHead a{display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;border:1px solid var(--acc);border-radius:8px;padding:4px 10px}
+#mgHead a img{width:42px;height:42px;border-radius:9px}
